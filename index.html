@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDT</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Poppins', sans-serif;
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
+    }
+
+    .boshladik {
+      display: flex;
+      gap: 40px;
+      font-size: 15px;
+      font-weight: bold;
+      color: aliceblue;
+      background: linear-gradient(135deg, #948c8c, rgb(73, 68, 68));
+      margin-top: -10px;
+      margin-left: -10px;
+      width: 101%;
+      height: 41px;
+      cursor: pointer;
+    }
+
+    .boshladik p {
+      position: relative;
+    }
+    .boshladik p:not(.no-hover)::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 0;
+      height: 4px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #b6ff00, #f7ff7b);
+      box-shadow: 0 0 8px #eaff7a, 0 0 30px #eaff7a;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .boshladik p:not(.savat):hover::after {
+      width: 70%;
+      opacity: 1;
+    }
+    .savat {
+      font-size: 17px;
+      transition: all 0.3s ease; 
+    }
+
+    .savat:hover {
+      transform: scale(1.2); 
+    }
+    .yozuvlar{
+        margin-left: 25%;
+        color: aliceblue;
+        font-size: 40px;
+    }
+    .yozuvlar2{
+        margin-left: 480px;
+        margin-top: 40px;
+        font-size: 18px;
+        color: aliceblue;
+        font-weight: bold;
+    }
+    .btn {
+        padding: 12px 25px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+        position: absolute;
+        margin-top: 6%;
+    }
+
+    .primary {
+        background: aliceblue;
+        color: black;
+        padding: 15px;
+        width: 90px;
+        text-align: center;
+    }
+
+    .primary:hover {
+        background: yellow;
+    } 
+
+    .secondary {
+        border: 2px solid aliceblue;
+        color: aliceblue;
+        margin-left: 140px;
+    }
+
+    .secondary:hover {
+       background: aliceblue;
+       color: black;
+    }
+    .boshla {
+       background-color: rgb(47, 42, 53);
+       border: 1px solid transparent; 
+       border-radius: 10px;
+       padding: 15px;
+       width: 350px;
+       margin-left: 10%;
+       margin-top: 6%;
+       color: aliceblue;
+       font-size: 13px;
+       transition: all 2s ease; 
+    }
+
+    .boshla:hover {
+       transform: scale(0.99);
+       border-color: aliceblue; 
+    }
+    .boshla2{
+      background-color: rgb(47, 42, 53);
+      border: 1px solid transparent; 
+      border-radius: 10px;
+      padding: 15px;
+      width: 350px;
+      margin-left: 31%;
+      margin-top: -8.3%;
+      color: aliceblue;
+      font-size: 13px;
+      transition: all 2s ease; 
+    }
+    .boshla2:hover {
+      transform: scale(0.99);
+      border-color: aliceblue; 
+    }  
+    .boshla3{
+      background-color: rgb(47, 42, 53);
+      border: 1px solid transparent; 
+      border-radius: 10px;
+      padding: 15px;
+      width: 350px;
+      margin-left: 52%;
+      margin-top: -8.3%;
+      color: aliceblue;
+      font-size: 13px;
+      transition: all 2s ease;      
+    }  
+    .boshla3:hover {
+      transform: scale(0.99);
+      border-color: aliceblue; 
+    }  
+    .boshla4{
+      background-color: rgb(47, 42, 53);
+      border: 1px solid transparent; 
+      border-radius: 10px;
+      padding: 15px;
+      width: 350px;
+      margin-left: 73%;
+      margin-top: -8.3%;
+      color: aliceblue;
+      font-size: 13px;
+      transition: all 2s ease;      
+    }  
+    .boshla4:hover {
+      transform: scale(0.99);
+      border-color: aliceblue; 
+    }  
+    .son{
+      text-align: center;
+      margin-top: 10%;
+      font-size: 160px;
+      font-weight: bold;
+      color: yellow;
+    }
+    .demo{
+      margin-left: 43.4%;
+      margin-top: -9%;
+      font-size: 45px;
+      font-weight: bold;
+      color: aliceblue;
+    }
+    .ha{
+      color: aliceblue;
+      font-weight: bold;
+      margin-left: 17%;
+      font-size: 16px;
+    }
+    .m{
+      margin-left: 38%;
+      margin-top: -15px;
+      color: aliceblue; 
+    }
+
+    .pastki-qism {
+      background: linear-gradient(135deg, #3a3737, black);
+      padding: 100px 0;
+      text-align: center;
+      margin-top: 300px;
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+      box-shadow: 0 -5px 30px rgba(0,0,0,0.4);
+    }
+
+    .pastki-qism h2 {
+      color: aliceblue;
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .pastki-qism p {
+      color: aliceblue;
+    }
+
+    .pastki-qism img {
+      width: 450px;
+      border-radius: 5px;
+      margin: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      transition: 0.6s;
+    }
+
+    .pastki-qism img:hover {
+      transform: scale(1) translateY(-10px); 
+    }
+    .primary1 {
+        border: 2px solid aliceblue;
+        color: aliceblue;
+        padding: 15px;
+        width: 700px;
+        margin-left: -22%;
+        margin-top: 2%;
+        
+    }
+    .primary1:hover {
+        background: aliceblue;
+        color: black;
+    } 
+    .lar {
+      display: flex;
+      margin-top: 10%;
+      gap: 26px;
+      margin-left: 55%;
+      background-color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .lar p {
+     color: white;
+      transition: color 0.3s ease; 
+    }
+
+    .lar p:hover {
+      color: yellow; 
+    }
+
+
+    .bos{
+      background-color: black;
+    }
+
+    .men{
+      display: flex;
+      width: 350px;
+      margin-left: 8%;
+      transition: all 0.4s ease;
+    }
+    .men img:hover{
+      box-shadow: 0 1px 10px yellow;
+    }
+
+    .men1{
+      display: flex;
+      width: 350px;
+      margin-left: 8%;
+      filter: blur(3px);
+    }
+
+.barcha {
+  background: linear-gradient(90deg, #d4ff00, #00c3ff, #ff00ff);
+  background-size: 300% 300%;
+  width: 800px;
+  margin-top: -3%;
+  position: absolute;
+  border: none;
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+  margin-left: -23%;
+  animation: ranglar 6s ease infinite;
+    }
+
+.barcha:hover {
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.6);
+  filter: brightness(1.1);
+    }
+
+    @keyframes ranglar {
+    0% {
+      background-position: 0% 50%;
+    }
+    33% {
+      background-position: 50% 50%;
+    }
+    66% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+    } 
+
+    .oq-qism {
+      background-color: aliceblue;
+      color: black;
+      padding: 100px;
+      text-align: center;
+      font-size: 28px;
+    }
+    .n{
+      font-size: 12px;
+      margin-top: -16%;
+      text-align: left;
+    }
+    .qisqa{
+      line-height: 0.5;
+    }
+    .rasm-qora {
+      position: relative;
+      
+      border-radius: 15px;
+      overflow: hidden;
+      width: 1630px;
+      height: 700px;
+      margin-left: 1.2%;
+      margin-top: 8%;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+
+    .rasm-qora img {
+      width: 100%;
+      height:100%;
+
+      display: block;
+    }
+
+    .rasm-qora::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.534);
+
+    }
+    .qora-qism {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: aliceblue;
+      padding: 100px;
+      text-align: center;
+      font-size: 28px;
+    }
+    .oq{
+      background-color: aliceblue;
+      width: 1000px;
+      height: 800px;
+      margin-left: 18%;
+      margin-top: 5%;
+      padding: 10px;
+      border-radius: 60px;
+    }
+.b {
+  padding: 10px;
+  width: 350px;
+  border: 2px solid black; 
+  border-radius: 60px; 
+  font-size: 17px; 
+  font-weight: 1000; 
+  cursor: pointer;
+  color: black;
+  margin-left: -6%;
+  margin-top: 10%;
+  background-color: aliceblue;
+  transition: border-color 0.6s ease, background-color 0.6s ease;
+}
+
+.b:hover {
+  border-color: transparent; 
+  background-color: yellow; 
+}   
+
+    .pastki-qism3 {
+      background-color: rgb(248, 249, 250);
+      padding: 100px 0;
+      text-align: center;
+      margin-top: -100px;
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+      box-shadow: 0 -5px 30px rgba(0,0,0,0.4);
+      height: 710px;
+    }
+    .w{
+      margin-top: 23%; 
+      border-radius: 60px; 
+      position: absolute; 
+      margin-left: 42%; 
+      font-size: 18px; 
+      padding: 10px; 
+      width: 300px;
+      color: aliceblue;
+      font-weight: 600;
+      background-color: black;
+      transition: border-color 10s ease, background-color 0.4s ease;
+    }
+    .w:hover{
+      background-color: rgb(109, 114, 117);
+    }
+    
+
+.chap1, .chap2, .chap3, .chap4, .chap5, .chap6,
+.ung7, .ung8, .ung9, .ung10, .ung11, .ung12, .ung13, .ung14, .ung15 {
+  opacity: 0;
+  transform: translateX(0);
+}
+
+
+.chap1 { animation: chapdan-kel 1.2s ease-out 0s forwards; }
+.chap2 { animation: chapdan-kel 1.2s ease-out 0.2s forwards; }
+.chap3 { animation: chapdan-kel 1.2s ease-out 0.4s forwards; }
+.chap4 { animation: chapdan-kel 1.2s ease-out 0.6s forwards; }
+.chap5 { animation: chapdan-kel 1.2s ease-out 0.8s forwards; }
+.chap6 { animation: chapdan-kel 1.2s ease-out 1s forwards; }
+
+.ung7  { animation: ungdan-kel 1.2s ease-out 0s forwards; }
+.ung8  { animation: ungdan-kel 1.2s ease-out 0.2s forwards; }
+.ung9  { animation: ungdan-kel 1.2s ease-out 0.4s forwards; }
+.ung10 { animation: ungdan-kel 1.2s ease-out 0.6s forwards; }
+.ung11 { animation: ungdan-kel 1.2s ease-out 0.8s forwards; }
+.ung12 { animation: ungdan-kel 1.2s ease-out 1s forwards; }
+.ung13 { animation: ungdan-kel 1.2s ease-out 1.2s forwards; }
+.ung14 { animation: ungdan-kel 1.2s ease-out 1.4s forwards; }
+.ung15 { animation: ungdan-kel 1.2s ease-out 1.6s forwards; }
+
+
+@keyframes chapdan-kel {
+  from {
+    opacity: 0;
+    transform: translateX(-200px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ungdan-kel {
+  from {
+    opacity: 0;
+    transform: translateX(200px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+img.scroll-anim {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.8s ease-out;
+}
+
+
+img.scroll-anim.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+img.scroll-left {
+  transform: translateX(-200px);
+}
+img.scroll-left.active {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+
+img.scroll-right {
+  transform: translateX(200px);
+}
+img.scroll-right.active {
+  transform: translateX(0);
+  opacity: 1;
+} 
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  </style>
+</head>
+<body>
+  <nav class="boshladik">
+    <p style="margin-left: 12%;">OCTAVI</p>
+    <p style="margin-left: 30%;">Bosh sahifa</p>
+    <p>Xususiyatlari</p>
+    <p>Elementlar</p>
+    <p>Sahifalar</p>
+    <p>Blog</p>
+    <p style="margin-left: 5%;">Kirish</p>
+    <p class="savat" style="margin-top: 11px; margin-left: -20px; font-size: 17px;">🛒</p>
+  </nav>
+
+   <h1 class="yozuvlar" style="margin-top: 9%;">Har qanday loyiha</h1>
+   <h1 class="yozuvlar" style="margin-top: -20px;">uchun Professional mavzular</h1> 
+   <h1 class="yozuvlar" style="margin-top: -20px;">va Websayt shablonlari</h1>
+ 
+   <div class="yozuvlar2">
+   <p>Dunyo miqyosidagi ishlab chiquvchilar tomonidan</p>
+   <p style="margin-top: -10px;">yaratilgan minglab mavzularni, shablonlarni va CMS</p>
+   <p style="margin-top: -10px;">mahsulotlarini sozlash oson.</p>
+
+   <div>
+    <p style="color: yellow; font-size: 30px; position: absolute;" class="sonlar">057+</p>
+    <p style="margin-left: 7%; position: absolute; font-size: 30px; color: yellow;" class="sonlar">300+</p>
+    <p style="margin-left: 14%; font-size: 30px; color: yellow; position: absolute;" class="sonlar">01k+</p>
+    <p style="margin-left: 21%; font-size: 30px; color: yellow; position: absolute;" class="sonlar">6+</p>
+
+    <p style="position: absolute; margin-top: 4%; font-size: 13px;" class="harflar">Oldindan demolar</p>
+    <p style="margin-left: 7%; position: absolute; margin-top: 4%; font-size: 13px; " class="harflar">Web shablonlar</p>
+    <p style="margin-left: 14%; position: absolute; margin-top: 4%; font-size: 13px;" class="harflar">5 yulduzli sharhlar</p>
+    <p style="margin-left: 21%; position: absolute; margin-top: 4%; font-size: 13px;" class="harflar">Yillik Xaridorlar</p>
+   </div>
+
+
+   <div>
+    <a href="#" class="btn primary">Demolar</a>
+    <a href="#" class="btn secondary">Xususiyatlar bilan tanishish</a>
+    </div>
+
+   <p>
+    <img class="chap4" src="./4.png" alt="" style=" overflow: hidden; margin-top: -20%; position: absolute; margin-left: -31.1%; width: 400px;">
+    <img class="chap5" src="./5.png" alt="" style=" overflow: hidden; margin-top: -15.2%; position: absolute; margin-left: -22.3%; width: 125px;">
+    <img class="chap1" src="./1.png" alt="" style=" overflow: hidden; margin-top: -14%; position: absolute; margin-left: -29.7%; width: 480px;">
+    <img class="chap2" src="./2.png" alt="" style=" overflow: hidden; margin-top: -1.4%; position: absolute; margin-left: -31.6%; width: 410px;">
+    <img class="chap3" src="./3.png" alt="" style=" overflow: hidden; margin-top: -3%; position: absolute; margin-left: -15.3%; width: 150px;">
+    <img class="chap3" src="./6.png" alt="" style=" overflow: hidden; margin-top: 9%; margin-left: -34%; width: 350px;">
+   </p>
+
+   <p>
+    <img class="ung7" src="./7.png" alt="" style=" overflow: hidden; margin-top: -39.6%; position: absolute; margin-left: 58.2%; width: 410px;">
+    <img class="ung15" src="./15.png" alt="" style=" overflow: hidden; margin-left: 62.9%; margin-top: -36%; position: absolute; width: 114px;">
+    <img class="ung12" src="./12.png" alt="" style=" overflow: hidden; position: absolute; margin-top: -16.6%; width: 330px; margin-left: 46.5%;">
+    <img class="ung14" src="./14.png" alt="" style="  overflow: hidden; margin-top: -14.9%; position: absolute; margin-left: 56%; width: 400px;"></p>
+    <img class="ung11" src="./11.png" alt="" style=" overflow: hidden; margin-top: -26%; position: absolute; margin-left: 39%; width: 250px;">
+    <img class="ung9" src="./9.png" alt="" style=" overflow: hidden; margin-left: 42%; margin-top: -33%; position: absolute; width: 700px;">
+    <img class="ung8" src="./8.png" alt="" style=" overflow: hidden; margin-left: 50%; margin-top: -35%; position: absolute; width: 120px;  filter: drop-shadow(0px 8px 25px rgba(0, 0, 0, 1));">
+    <img class="ung13" src="./13.png" alt="" style=" overflow: hidden; margin-left: 41%; position: absolute; margin-top: -11.5%; width: 210px;">
+    <img class="ung10" src="./10.png" alt="" style=" overflow: hidden; position: absolute; margin-top: -22.7%; margin-left: 68%; width: 130px; filter: drop-shadow(0px 8px 25px rgba(0, 0, 0, 1));">
+    </p>
+   </div>
+    
+   <div class="boshla">
+    <a style="color: aliceblue;"href=""><p>Professionalism</p></a>
+    <a style="color: aliceblue;" href=""><p>We deliver the final work with great</p></a>
+    <a style="color: aliceblue;" href=""><p>professional way</p></a>
+    <a style="color: aliceblue;" href=""><p>more info</p></a>
+   </div>
+
+    <div class="boshla2">
+    <a style="color: aliceblue;"href=""><p>Professionalism</p></a>
+    <a style="color: aliceblue;" href=""><p>We deliver the final work with great</p></a>
+    <a style="color: aliceblue;" href=""><p>professional way</p></a>
+    <a style="color: aliceblue;" href=""><p>more info</p></a>
+   </div>
+
+    <div class="boshla3">
+    <a style="color: aliceblue;"href=""><p>Professionalism</p></a>
+    <a style="color: aliceblue;" href=""><p>We deliver the final work with great</p></a>
+    <a style="color: aliceblue;" href=""><p>professional way</p></a>
+    <a style="color: aliceblue;" href=""><p>more info</p></a>
+   </div>
+
+    <div class="boshla4">
+    <a style="color: aliceblue;"href=""><p>Professionalism</p></a>
+    <a style="color: aliceblue;" href=""><p>We deliver the final work with great</p></a>
+    <a style="color: aliceblue;" href=""><p>professional way</p></a>
+    <a style="color: aliceblue;" href=""><p>more info</p></a>
+   </div>
+
+   <p class="son">000+</p>
+   <p class="demo">Demolar</p>
+
+   <div class="ha">
+    <p>Noldan veb-sayt yaratish uchun</p>
+    <p style="margin-top: -10px;">vaqtni tejang. Loyihangizni tezda</p>
+    <p style="margin-top: -10px;">boshlash uchun tayyor veb-saytlarning</p>
+    <p style="margin-top: -10px;">boy to'plamidan foydalaning.</p>
+   </div>
+
+   <img src="./17.png" alt="" style="margin-left: 40%; margin-top: -7%; position: absolute; width: 70px;">
+   <p style="margin-top: -50px;" class="m">Bir marta bosish bilam</p>
+   <p style="margin-left: 39.5%;" class="m">demo o'rnatish</p>
+
+   <img src="./18.png" alt="" style="margin-left: 55%; margin-top: -7%; position: absolute; width: 70px;">
+   <p style="margin-left: 52%; margin-top: -50px;" class="m">Barcha demolar va xususiyatlarni</p>
+   <p style="margin-left: 54%; margin-top: -15px;" class="m">aralashtirish mumkin</p>
+
+   <img src="./19.png" alt="" style="margin-left: 70%; margin-top: -7%; position: absolute; width: 70px;">
+   <p style="margin-left: 69%; margin-top: -50px;" class="m">Hamma narsa bitta </p>
+   <p style="margin-left: 69%; margin-top: -15px;" class="m">xaridga kiritilgan</p>
+
+
+   <section class="pastki-qism">
+     <h2>YUQORI FAYLLAR</h2>
+     <div>
+       <p><img style="margin-left: -50%;" src="20.png" alt=""> <p style="margin-left: -61%; margin-top: -1%; text-decoration: underline; "> Betheme I Responsive Multipurpose</p> <p style="margin-top: -0.5%; margin-left: -60.5%;  text-decoration: underline;">WorldPress & WooCommerce Theme</p> </p>
+       <p><img style="margin-top: -16.9%; margin-left: -12%; position: absolute;" src="21.png" alt=""> <p style="margin-left: -10.5%; text-decoration: underline; margin-top: -3%; "> Betheme I Responsive Multipurpose</p> <p style="margin-top: -0.5%; margin-left: -10%;  text-decoration: underline;">WorldPress & WooCommerce Theme</p></p>
+      <p> <img style="margin-left: 13%; margin-top: -17%; position: absolute;" src="22.png" alt=""><p style="margin-left: 40%; text-decoration: underline; margin-top: -3%; "> Betheme I Responsive Multipurpose</p> <p style="margin-top: -0.5%; margin-left: 40.5%;  text-decoration: underline;">WorldPress & WooCommerce Theme</p></p>
+      <p><a href="" class="btn primary1">BARCHASINI KO'RISH</a></p>
+     </div>
+ 
+     <div class="bos">
+     <nav class="lar">
+      <button style="margin-left: -46%; position: absolute; width: 250px; padding: 5px; margin-top: 8px; border-radius: 30px; font-weight: bold; background-color: yellow; font-size: 18px;">Hammasi</button>
+      <p>AGENTIK</p>
+      <p>BIZNES</p>
+      <p>DO'KON</p>
+      <p>BLOG&JURNAL</p>
+      <p>PORTFEL</p>
+     </nav>
+     </div>
+        
+     <p class="men">
+      <img style="width: 350px; margin-top: 20%" src="./23.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./24.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./25.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./26.png" alt="">
+      <p style="margin-left: 14%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Theme Features</p>
+      <p style="margin-left: 34%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">TheGrem Blocks</p>
+      <p style="margin-left: 54%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Digital Agency</p>
+      <p style="margin-left: 72.5%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Creative Fashion Shop</p>
+     </p>
+
+    <p class="men">
+      <img style="width: 350px; margin-top: 20%" src="./27.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./28.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./29.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./30.png" alt="">
+      <p style="margin-left: 13%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Business Consulting</p>
+      <p style="margin-left: 32.5%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Creative Agency Dark</p>
+      <p style="margin-left: 53.5%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Digital Marketing</p>
+      <p style="margin-left: 73%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Start-Up Business</p>
+     </p>
+
+     <p class="men">
+      <img style="width: 350px; margin-top: 20%" src="./31.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./32.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./33.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./34.png" alt="">
+
+      <p style="margin-left: 10%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Cryptocurrency & ICO Landing</p>
+      <p style="margin-left: 34.5%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Grocery Shop</p>
+      <p style="margin-left: 54%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Lms Landing</p>
+      <p style="margin-left: 74%; margin-top: -1%; position: absolute; font-weight: bold; font-size: 20px;">Shop Electronic</p>
+     </p>
+
+    <p class="men1">
+      <img style="width: 350px; margin-top: 20% " src="./35.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./36.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./37.png" alt="">
+      <img style="width: 350px; margin-top: 20%" src="./38.png" alt="">
+      
+     </p>
+      <button class="barcha">BARCHASINI KO'RISH</button>
+    </section>
+
+    <section class="oq-qism">
+      <h1>Bizni Tanlashingizni Sabablari</h1>
+
+      <div>
+        <img style="width: 800px; margin-left: -50%;" src="./40.png" alt="">
+        <img style="width: 200px; margin-left: -38%; position: absolute; margin-top: 2%;" src="./39.png" alt="">
+        <p class="n">
+        <p style="font-size: 17px; margin-left: -47%; font-weight: bold; ">Elementor va WPBakery</p>
+        <p style="font-size: 15px; margin-left: -36%; ">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style="font-size: 15px; margin-left: -37%; margin-top: -10px; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style="font-size: 15px; margin-left: -37%; margin-top: -10px;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style="font-size: 15px; margin-left: -38.5%; margin-top: -10px;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style="font-size: 15px; margin-left: -51.5%; margin-top: -10px;">bilan kengaytiradi.</p>
+        <img style="width: 740px; margin-top: -12.7%; margin-left: 50%;" src="./41.png" alt="">
+        </p>
+      </div>
+
+      <div>
+        <img style="width: 500px; margin-left: -64.5%;" src="./42.png" alt="">
+        <img style="width: 400px; margin-left: -23.5%; position: absolute; margin-top: -1%;" src="./43.png" alt="">
+        <p class="n">
+        <p style="font-size: 17px; margin-left: -74%; font-weight: bold; ">Elementor va WPBakery</p>
+        <p style="font-size: 15px; margin-left: -63%; ">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style="font-size: 15px; margin-left: -64%; margin-top: -10px; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style="font-size: 15px; margin-left: -63.7%; margin-top: -10px;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style="font-size: 15px; margin-left: -65.5%; margin-top: -10px;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style="font-size: 15px; margin-left: -78.5%; margin-top: -10px;">bilan kengaytiradi.</p>
+        </p>
+      </div>
+
+      <div>
+        <img style="width: 1100px; margin-left: 34%; margin-top: -20%;" src="./44.png" alt="">
+        <img style="width: 270px; margin-left: -16%; position: absolute; margin-top: -15%;" src="./45.png" alt="">
+        <p class="n">
+        <p style="font-size: 17px; margin-left: -10%; font-weight: bold; color: aliceblue; ">Elementor va WPBakery</p>
+        <p style="font-size: 15px; margin-left: 1%; color: aliceblue; ">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style="font-size: 15px; color: aliceblue; margin-top: -10px; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style="font-size: 15px; margin-left: 0.3%; color: aliceblue; margin-top: -10px;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style="font-size: 15px; margin-left: -1.3%; color: aliceblue; margin-top: -10px;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style="font-size: 15px; margin-left: -14.5%; color: aliceblue; margin-top: -10px;">bilan kengaytiradi.</p>
+        </p>
+      </div>
+
+      <div>
+        <img style="width: 1100px; margin-left: 34%;" src="./46.png" alt="">
+        <img style="width: 270px; margin-left: -16%; position: absolute; margin-top: -15%;" src="./45.png" alt="">
+        <p class="n">
+        <p style="font-size: 17px; margin-left: 40%; font-weight: bold;">Elementor va WPBakery</p>
+        <p style="font-size: 15px; margin-left: 51%;">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style="font-size: 15px; margin-left: 50%; margin-top: -10px; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style="font-size: 15px; margin-left: 50.3%; margin-top: -10px;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style="font-size: 15px; margin-left: 48.7%; margin-top: -10px;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style="font-size: 15px; margin-left: 35.6%; margin-top: -10px;">bilan kengaytiradi.</p>
+        <img style="width: 100px; margin-top: -8%; position: absolute; margin-left: -6%;" src="./47.png" alt="">
+        <img style="width: 220px; margin-top: -7%; position: absolute; margin-left: -10%;"  src="./48.png" alt="">
+        <img style="width: 190px; margin-top: -6%; position: absolute; margin-left: -9%;"  src="./49.png" alt="">
+        <img style="width: 190px; margin-top: -8.3%; position: absolute; margin-left: -7%;"  src="./50.png" alt="">
+        </p>
+      </div>
+
+
+      <div class="qisqa">
+        <img style="width: 800px; margin-left: -50%; margin-top: 50px;" src="./51.png" alt="">
+        <img style="width: 200px; margin-left: -10%; position: absolute; margin-top: 4%;" src="./52.png" alt="">
+        <p class="n">
+        <p style=" font-size: 17px; margin-left: -75%; font-weight: bold; color: aliceblue; margin-top: 50px; ">Elementor va WPBakery</p>
+        <p style=" font-size: 15px; margin-left: -64%; color: aliceblue; margin-top: 30px;">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style=" font-size: 15px; margin-left: -65%; margin-top: 20px; color: aliceblue; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style=" font-size: 15px; margin-left: -64.7%; margin-top: 10px; color: aliceblue;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style=" font-size: 15px; margin-left: -66.5%; margin-top: 20px; color: aliceblue;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style=" font-size: 15px; margin-left: -79.7%; margin-top: 10px; color: aliceblue;">bilan kengaytiradi.</p>
+        </p>
+      </div>
+
+        <div class="">
+        <img style="width: 870px; margin-left: 47.5%; margin-top: -15.3%;" src="./40.png" alt="">
+
+        <p class="n">
+        <p style=" font-size: 17px; margin-left: 47.8%; font-weight: bold; margin-top: -25px; position: absolute; ">Elementor va WPBakery</p>
+        <p style=" font-size: 15px; margin-left: 30.7%; margin-top: 20px;">Sahifani yaratish hech qachon bunchalik oson bo'lmagan.</p>
+        <p style=" font-size: 15px; margin-left: 29.7%; margin-top: -10px; ">IDS ikkita eng mashhur sahifa yaratuvchisi - Elementor</p>
+        <p style=" font-size: 15px; margin-left: 30%; margin-top: -10px;">va WPBakery bilan to'liq birlashtirilgan. Bu quruvchilarni</p>
+        <p style=" font-size: 15px; margin-left: 28.5%; margin-top: -10px;">o'zining noyob premium elementlari va xususiyatlari </p>
+        <p style=" font-size: 15px; margin-left: 15.5%; margin-top: -10px;">bilan kengaytiradi.</p>
+        </p>
+      </div>
+
+      <div class="rasm-qora">
+        <img src="53.png" alt="Rasm 53">
+      </div>
+
+      <div>
+        <img style="width: 900px; position: absolute; margin-top: -32%;" src="./54.png" alt="">
+        <img style="width: 100px; position: absolute; margin-top: -20%; margin-left: 20%;"   src="./55.png" alt="">
+      </div>
+    </section>
+        <section class="qora-qism" style="height: 1800px;">
+      <h1>IDS haqida mijozlarimiz</h1>
+      <p style="font-size: 20px; font-weight: bold;">2K real mijoz sharhlari asosida 4.9 yulduz</p>
+      <img style="margin-top:9%; width: 300px; margin-left: -1%;" src="./56.png" alt="">
+
+      <h1 style="margin-top: 5%;">Tez tez so'raladigan savollar</h1>
+      <div class=oq>
+       <p style="margin-top: 80px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 18%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+
+        <p style="margin-top: 50px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 18%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+             
+       <p style="margin-top: 50px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 18%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+
+        <p style="margin-top: 50px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 18%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+
+        <p style="margin-top: 50px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 18%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+
+        <p style="margin-top:50px;font-size: 18px;font-weight: 1000;color: black;border-bottom: 2px solid rgb(201, 177, 177);padding-bottom: 6px;width: 840px;     text-align: left;   margin-left: 8%;   ">IDS-dan shablon sotib olishimga nimalar kiradi?</p>
+       <img style="width: 30px; margin-left: 25.7%; position: absolute; margin-top: -3%; "  src="./57.png" alt="">
+
+       <button class="b">Sotib olishdan oldin savollar</button>
+
+<!-- Rasmlar -->
+<img class="chap1 scroll-anim" style="width: 150px; margin-left: -52%; margin-top: -33%; position: absolute; box-shadow: 0 8px 30px rgba(0, 0, 0, .7);" src="./8.png" alt="">
+<img class="chap2 scroll-anim" style="position: absolute; margin-left: -47%; width: 80px; margin-top: -14%; box-shadow: 0 8px 30px rgba(0, 0, 0, .7);" src="./58.png" alt="">
+<img class="chap3 scroll-anim" style="position: absolute; margin-left: -54%; width: 150px; margin-top: -7%; box-shadow: 0 8px 30px rgba(0, 0, 0, .7);" src="./15.png" alt="">
+<img class="chap4 scroll-anim" style="position: absolute; margin-left: -51%; width: 90px; box-shadow: 0 8px 30px rgba(0, 0, 0, .7);" src="./59.png" alt="">
+<img class="chap5 scroll-anim" style="position: absolute; margin-left: -50%; width: 150px; margin-top: 9%; box-shadow: 0 8px 30px rgba(0, 0, 0, .7);" src="./3.png" alt="">
+<img class="ung10 scroll-anim" style="position: absolute; margin-left: 34%; width: 150px; margin-top: -31%; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);" src="./10.png" alt="">
+<img class="ung11 scroll-anim" style="position: absolute; margin-left: 30%; margin-top: -12%; width: 100px; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);" src="./60.png" alt="">
+<img class="ung12 scroll-anim" style="position: absolute; margin-left: 28.5%; width: 250px; margin-top: -50px; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);" src="./13.png" alt="">
+<img class="ung13 scroll-anim" style="position: absolute; margin-left: 35%; width: 80px; margin-top: 60px; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);" src="./61.png" alt="">
+<img class="ung14 scroll-anim" style="position: absolute; margin-left: 35.7%; margin-top: 74px; width: 50px;" src="./62.png" alt="">
+<img class="ung15 scroll-anim" style="position: absolute; margin-left: 35%; margin-top: 13%; width: 150px; box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);" src="./5.png" alt="">
+
+<script>
+window.addEventListener("scroll", function() {
+  let rasmlar = document.querySelectorAll(".scroll-anim");
+  for (let rasm of rasmlar) {
+    let joyi = rasm.getBoundingClientRect().top;
+    let oynah = window.innerHeight;
+    if (joyi < oynah - 100) {
+      rasm.classList.add("active");
+    }
+  }
+});
+</script>
+      </div>
+    </section>
+        <img style="width: 650px; margin-top: 3%; position: absolute; margin-left: 33%;" src="./63.png" alt="">
+        <h1 style="margin-top: 10%; position: absolute; margin-left: 29%; font-size: 60px; font-weight: bold;">WordPress IDS mavzularini</h1>
+        <h1 style="margin-top: 14%; position: absolute; margin-left: 36%; font-size: 60px; font-weight: bold;">hozir yuklab oling!</h1>
+        <p style="margin-top: 18%; position: absolute; margin-left: 35%; font-size: 30px; font-weight: 1000; color: rgb(119, 119, 119);">Biz bilan o'z biznesingizni yarating.</p>
+        <button class="w">YUKLAB OLMOQ</button>
+        <img style="position: absolute; margin-top: 35.1%; height: 160px; width: 1888px;" src="./65.png" alt="">
+        <img style="width: 35px; margin-top: 37.5%; position: absolute; margin-left: 50px;" src="./64.png" alt="">
+        <img style="position: absolute; margin-top: 37.55%; width: 450px; margin-left: 100px;" src="./66.png" alt="">
+        <p class="iconlar">
+        <img  style=" width: 30px; height: 30px; margin-top: 39%; position: absolute; margin-left: 50%;" src="./67.png" alt="">
+        <img  style=" width: 30px; height: 25px; margin-top: 39.2%; position: absolute; margin-left: 55%;" src="./68.png" alt="">
+        <img  style=" width: 20px; height: 30px; margin-top: 39%; position: absolute; margin-left: 60%;" src="./69.png" alt="">
+        <img  style=" width: 30px; height: 30px; margin-top: 39%; position: absolute; margin-left: 65%;" src="./70.png" alt="">
+        <img  style=" width: 30px; height: 25px; margin-top: 39%; position: absolute; margin-left: 70%;" src="./71.png" alt="">
+        </p>
+        <img style="position: absolute; margin-top: 38.5%; margin-left: 86%; width: 180px; " src="./72.png" alt="">
+    <section class="pastki-qism3">
+
+    </section>
+
+
+
+
+</body>
+</html>
+ 
